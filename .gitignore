@@ -1,0 +1,22 @@
+# Rust
+/native/target/
+**/*.rs.bk
+
+# Node
+node_modules/
+/extension/dist/
+/fixtures/*.log
+
+# Local build/run artifacts
+/.cache/
+*.part
+*.partial
+*.log
+*.sqlite
+*.sqlite3
+
+# Generated tool and test output (may include machine-specific local paths)
+/graphify-out/
+/extension/dist-test/
+/.freebuff/
+/docs/evidence/*.json

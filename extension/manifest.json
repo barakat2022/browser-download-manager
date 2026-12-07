@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_appName__",
+  "version": "0.1.0",
+  "description": "__MSG_appDescription__",
+  "default_locale": "en",
+  "minimum_chrome_version": "120",
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "ui/icons/icon16.png",
+    "32": "ui/icons/icon32.png",
+    "48": "ui/icons/icon48.png",
+    "128": "ui/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Browser Download Manager",
+    "default_popup": "ui/popup.html",
+    "default_icon": {
+      "16": "ui/icons/icon16.png",
+      "32": "ui/icons/icon32.png",
+      "48": "ui/icons/icon48.png",
+      "128": "ui/icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "ui/dashboard.html",
+    "open_in_tab": true
+  },
+  "permissions": ["downloads", "storage", "nativeMessaging", "contextMenus", "notifications", "webRequest"],
+  "optional_permissions": ["cookies"],
+  "host_permissions": ["http://*/*", "https://*/*"]
+}

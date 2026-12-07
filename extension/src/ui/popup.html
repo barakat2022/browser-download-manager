@@ -1,0 +1,73 @@
+<!doctype html>
+<html id="root" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Download Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup">
+    <header class="popup__head">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+        </span>
+        <h1 class="popup__title" id="title">Download Manager</h1>
+      </div>
+      <span class="status-pill" id="engine-status" data-status="checking">
+        <span class="status-pill__dot" aria-hidden="true"></span>
+        <span id="engine-status-text">Checking…</span>
+      </span>
+    </header>
+
+    <section class="popup__stats">
+      <article class="metric">
+        <span class="metric__label" id="label-active">Active downloads</span>
+        <strong class="metric__value" id="active-count" dir="ltr">—</strong>
+      </article>
+      <article class="metric">
+        <span class="metric__label" id="label-speed">Total speed</span>
+        <strong class="metric__value" id="total-speed" dir="ltr">—</strong>
+      </article>
+    </section>
+
+    <section>
+      <p class="notice" id="auto-capture-notice" hidden></p>
+      <p class="notice" id="disconnected-notice" hidden></p>
+      <ul class="mini-list" id="top-jobs"></ul>
+      <div class="empty" id="empty" hidden>
+        <span class="empty__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v11" />
+            <path d="m7.5 9.5 4.5 4.5 4.5-4.5" />
+            <path d="M4.5 16v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" />
+          </svg>
+        </span>
+        <p class="empty__hint" id="popup-empty-text"></p>
+      </div>
+    </section>
+
+    <form class="popup__form" id="quick-add">
+      <input
+        id="quick-url"
+        type="url"
+        inputmode="url"
+        spellcheck="false"
+        placeholder="https://example.com/file.zip"
+        aria-label="URL"
+        dir="ltr"
+      />
+      <button type="submit" class="button" id="quick-add-button">Add</button>
+    </form>
+
+    <footer class="popup__foot">
+      <button type="button" class="button button--primary" id="open-dashboard">Open dashboard</button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+Tajawal
+Copyright 2017 Boutros Fonts (https://www.boutrosfonts.com)
+Licensed under the SIL Open Font License, Version 1.1.
+Source: https://fonts.google.com/specimen/Tajawal (v12, arabic + latin subsets)
+
+Bundled so the dashboard and the popup render with the real typeface offline.

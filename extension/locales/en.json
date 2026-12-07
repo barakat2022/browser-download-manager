@@ -1,0 +1,6 @@
+{
+  "appName": { "message": "Browser Download Manager" },
+  "appDescription": {
+    "message": "Takes eligible downloads into a local multi-connection engine, and leaves everything else in the browser."
+  }
+}

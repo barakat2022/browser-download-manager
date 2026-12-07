@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = ["crates/protocol", "crates/engine", "crates/host"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+protocol = { path = "crates/protocol" }
+engine = { path = "crates/engine" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Pinned: the newest mio (and tracing-subscriber's ansi colouring) pull in
+# `windows-sys` 0.61, whose GNU-target import libraries are generated with
+# `dlltool`, which needs a binutils assembler this environment lacks. The
+# pinned versions use the prebuilt `windows_x86_64_gnu` import libraries.
+tokio = { version = "=1.40.0", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "net", "io-util"] }
+# TLS: the Windows SChannel stack through `native-tls`. The PRD suggests
+# rustls; ring has no prebuilt Windows binary and needs a C toolchain that
+# this build environment does not provide, while SChannel is a pure FFI
+# binding to the OS TLS stack. Certificate validation stays mandatory.
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "stream"] }
+futures-util = "0.3"
+# See the tokio note below: mio 1.x above 1.0 pulls `windows-sys` 0.61.
+mio = "=1.0.4"
+sha2 = "0.10"
+url = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt", "std", "smallvec"] }
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+opt-level = 2
+lto = "thin"

@@ -1,0 +1,13 @@
+# The engine persists its state in SQLite. Windows 10/11 ship a maintained
+# SQLite build as `winsqlite3.dll`, and the MinGW linker can link a DLL
+# directly, so no C toolchain or bundled SQLite is needed. This keeps the
+# release build self-contained: the only native dependency is the OS.
+#
+# The workspace pins `tokio` to a version whose `mio` uses the prebuilt
+# `windows_x86_64_gnu` import libraries: newer ones generate them with
+# `dlltool`, which needs a binutils assembler this environment lacks.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-arg=C:/Windows/System32/winsqlite3.dll"]
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=C:/Windows/System32/winsqlite3.dll"]
